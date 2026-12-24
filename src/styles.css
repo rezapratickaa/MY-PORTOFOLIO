@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --bg: #0A0C09;
+  --surface: #1B1F1A;
+  --deep: #2D3F0E;
+  --lime: #8CB31D;
+  --text: #F5F5F0;
+  --muted: #A8ADA3;
+  --line: rgba(245, 245, 240, 0.14);
+  --content: min(1120px, calc(100% - 40px));
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--bg); }
+a { color: inherit; text-decoration: none; cursor: pointer; }
+a:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+
+.site-shell { overflow: hidden; }
+.navbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; min-height: 72px; padding: 0 max(20px, calc((100% - 1120px) / 2)); background: rgba(27, 31, 26, 0.96); border-bottom: 1px solid var(--line); }
+.brand { margin-right: auto; font: 700 1.15rem 'Space Grotesk', sans-serif; letter-spacing: .08em; }
+.brand span { color: var(--lime); }
+.nav-links { display: flex; gap: 22px; color: var(--muted); font-size: .78rem; }
+.nav-links a:hover, .github-link:hover { color: var(--lime); }
+.nav-cta { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; background: var(--lime); color: var(--bg); font-size: .78rem; font-weight: 600; }
+.section-wrap { width: var(--content); margin: 0 auto; }
+.hero { min-height: calc(100vh - 72px); display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 48px; padding-top: 70px; padding-bottom: 100px; }
+.eyebrow { margin: 0 0 18px; color: var(--lime); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+h1, h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; letter-spacing: -.055em; }
+h1 { max-width: 700px; font-size: clamp(3.6rem, 8vw, 7.2rem); line-height: .92; }
+h2 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: .95; }
+.hero-role { max-width: 580px; margin: 28px 0 0; color: var(--text); font: 500 clamp(1.15rem, 2.2vw, 1.55rem) 'Space Grotesk', sans-serif; line-height: 1.25; }
+.hero-description { max-width: 520px; margin: 18px 0 0; color: var(--muted); line-height: 1.7; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; font-size: .82rem; font-weight: 600; transition: transform .2s ease, background .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--lime); color: var(--bg); }
+.button-outline { border: 1px solid var(--line); color: var(--text); }
+.button-outline:hover { border-color: var(--lime); }
+.github-link { display: inline-block; margin-top: 24px; color: var(--muted); font-size: .8rem; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.lanyard-stage { position: relative; min-height: 470px; display: grid; place-items: center; }
+.lanyard-line { position: absolute; top: 0; width: 2px; height: 160px; background: var(--lime); }
+.lanyard-line::after { content: ''; position: absolute; bottom: -12px; left: -4px; width: 10px; height: 18px; border: 2px solid var(--lime); }
+.identity-card { position: relative; width: min(100%, 330px); min-height: 405px; margin-top: 120px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); border: 1px solid rgba(140, 179, 29, .55); transform: rotate(3deg); box-shadow: 20px 22px 0 var(--deep); }
+.card-topline, .card-bottomline { display: flex; justify-content: space-between; gap: 12px; font-size: .7rem; color: var(--muted); }
+.card-topline { color: var(--lime); letter-spacing: .1em; }
+.card-bottomline { flex-direction: column; gap: 5px; }
+.card-bottomline strong { color: var(--text); font: 600 1.3rem 'Space Grotesk', sans-serif; }
+.portrait-placeholder { width: 180px; height: 220px; display: grid; place-items: center; align-self: center; background: var(--deep); color: var(--lime); font: 700 4rem 'Space Grotesk', sans-serif; }
+.lanyard-note { position: absolute; right: 0; bottom: 0; max-width: 180px; color: var(--muted); font-size: .68rem; line-height: 1.4; }
+.featured-project { padding: 110px 0 130px; border-top: 1px solid var(--line); }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 42px; }
+.section-heading .eyebrow { margin-bottom: 8px; }
+.project-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 34px; }
+.project-preview { min-height: 390px; display: grid; place-items: center; padding: 24px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); text-align: center; }
+.project-detail { padding: 10px 0; }
+.status { display: inline-block; margin-bottom: 20px; padding: 7px 10px; background: var(--deep); color: var(--text); font-size: .72rem; }
+.project-description { margin: 0; color: var(--text); line-height: 1.7; }
+.feature-list { display: grid; gap: 10px; margin: 24px 0; padding: 0 0 0 18px; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.tech-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.tech-list span { padding: 7px 9px; border: 1px solid var(--line); color: var(--muted); font-size: .7rem; }
+
+@media (max-width: 800px) {
+  .navbar { gap: 14px; }
+  .nav-links { display: none; }
+  .nav-cta { padding: 0 13px; }
+  .hero { grid-template-columns: 1fr; gap: 25px; padding-top: 64px; }
+  .hero-copy { order: 1; }
+  .lanyard-stage { order: 2; min-height: 400px; }
+  .identity-card { min-height: 340px; margin-top: 98px; transform: rotate(2deg); }
+  .portrait-placeholder { width: 140px; height: 170px; font-size: 3rem; }
+  .project-grid { grid-template-columns: 1fr; }
+  .project-preview { min-height: 260px; }
+  .section-heading { display: block; }
+  .section-heading h2 { margin-top: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
