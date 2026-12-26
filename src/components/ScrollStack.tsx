@@ -197,6 +197,11 @@ const ScrollStack = ({
       slots.forEach((slot, i) => {
         const card = slot.firstElementChild as HTMLElement
         if (!card) return
+        const targetTop = stackTop + i * offset
+        const lift = Math.max(0, targetTop - tops[i])
+        write(`slotLift${i}`, lift.toFixed(2), (value) => {
+          slot.style.transform = `translateY(${value}px)`
+        })
         const depth = depths[i]
         const lean = Math.min(depth, 1)
         const scale = Math.max(Math.min(settings.baseScale || 0.8, 1), 1 - depth * (settings.itemScale || 0.05))
