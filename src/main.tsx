@@ -8,10 +8,10 @@ import './styles.css'
 const projectFeatures = ['Transaksi tunai, kasbon, dan pembayaran campuran.', 'Manajemen stok barang.', 'Kasbon dan cicilan pelanggan.', 'Laporan harian melalui WhatsApp.', 'Mode demo tanpa login.']
 const allProjects = [
   { name: 'KasirWarung', description: 'Aplikasi POS untuk membantu warung kelontong mengelola transaksi penjualan, stok barang, dan kasbon pelanggan.', status: 'Live, MVP selesai', featured: true, preview: '[ISI: screenshot KasirWarung]', features: projectFeatures, tech: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Firebase', 'PostgreSQL'], demoUrl: 'https://kasirwarung.ai.studio' },
-  { name: 'Virtual AI Office', description: 'Dashboard tim AI kreatif.', status: 'Live (demo)', featured: false, detail: 'Tidak tersedia sebagai link publik.' },
-  { name: 'OAuth Hub', description: 'Dashboard OAuth lokal.', status: 'Milestone 1 selesai', featured: false, detail: 'Berjalan lokal, tanpa link publik.' },
-  { name: 'TEFA Bakery', description: 'Website dan manual book.', status: 'Selesai', featured: false, detail: 'Project selesai.' },
-  { name: 'Pungut Sampah', description: 'Konsep dan riset pasar.', status: 'Konsep', featured: false, detail: 'Masih dalam tahap konsep dan riset pasar.' },
+  { name: 'Virtual AI Office', description: 'Platform manajemen tim untuk tim kreatif berbasis AI. Dashboard terpusat untuk kolaborasi dan tracking progress proyek real-time.', status: 'Live (demo)', featured: false, detail: 'Tidak tersedia sebagai link publik.', tech: ['React', 'TypeScript'] },
+  { name: 'OAuth Hub', description: 'Sistem autentikasi dan manajemen izin terpusat. Milestone pertama fokus pada integrasi OAuth 2.0 dan token management lokal.', status: 'Milestone 1 selesai', featured: false, detail: 'Berjalan lokal, tanpa link publik.', tech: ['Express', 'Node.js'] },
+  { name: 'TEFA Bakery', description: 'Website portfolio dan manual book digital untuk toko kue lokal. Menampilkan produk, galeri, dan panduan pemesanan online.', status: 'Selesai', featured: false, detail: 'Project selesai.', tech: ['HTML', 'CSS', 'JavaScript'] },
+  { name: 'Pungut Sampah', description: 'Platform edukasi dan reward system untuk program daur ulang sampah. Riset pasar fokus pada gamifikasi partisipasi masyarakat.', status: 'Konsep', featured: false, detail: 'Masih dalam tahap konsep dan riset pasar.', tech: ['React', 'TypeScript'] },
 ]
 const skills = ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Firebase', 'PostgreSQL', 'PHP', 'MySQL', 'Linux / Fedora', 'Git / GitHub']
 
@@ -22,7 +22,7 @@ function ProjectStack() {
         <p className="eyebrow">Semua project</p>
         <h2 id="project-stack-title">Portofolio lengkap</h2>
       </div>
-      <ScrollStack useWindowScroll={true} smoothScroll={false} itemDistance={120} itemStackDistance={28} stackPosition="20%" dimAmount={0.15} holdDistance={180}>
+      <ScrollStack useWindowScroll={true} smoothScroll={false} itemDistance={24} itemStackDistance={18} stackPosition="10%" itemScale={0} baseScale={1} dimAmount={0} blurAmount={0} holdDistance={180}>
         {allProjects.map((project) => (
           <ScrollStackItem key={project.name} itemClassName="scroll-stack-project-card">
             {project.featured && <div className="project-preview" role="img" aria-label="Placeholder screenshot KasirWarung">{project.preview}</div>}

@@ -59,7 +59,7 @@ body { margin: 0; min-width: 320px; background: var(--bg); }
 a { color: inherit; text-decoration: none; cursor: pointer; }
 a:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
 
-.site-shell { overflow: hidden; }
+.site-shell { overflow-x: clip; overflow-y: auto; }
 .navbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; min-height: 72px; padding: 0 max(20px, calc((100% - 1120px) / 2)); background: rgba(27, 31, 26, 0.96); border-bottom: 1px solid var(--line); }
 .brand { margin-right: auto; font: 700 1.15rem 'Space Grotesk', sans-serif; letter-spacing: .08em; }
 .brand span { color: var(--lime); }
