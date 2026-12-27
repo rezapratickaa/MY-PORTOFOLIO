@@ -114,7 +114,7 @@ h2 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: .95; }
 .tech-list span { padding: 7px 9px; border: 1px solid var(--line); color: var(--muted); font-size: .7rem; }
 
 
-.project-stack-section { padding: 110px 0 130px; border-top: 1px solid var(--line); }
+.project-stack-section { padding: 110px 0 72px; border-top: 1px solid var(--line); }
 @media (max-width: 800px) {
   .navbar { gap: 14px; }
   .nav-links { display: none; }

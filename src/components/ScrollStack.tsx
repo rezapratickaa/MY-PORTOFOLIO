@@ -163,10 +163,7 @@ const ScrollStack = ({
       const lastPin = stackTop + (slots.length - 1) * offset
       const padTop = windowed ? 0 : stackTop
       // Keep the stack's containing block alive after the last card pins.
-      const endHeight =
-        settings.holdDistance! +
-        viewHeight +
-        Math.max(0, lastPin + heights[heights.length - 1] - viewHeight)
+      const endHeight = settings.holdDistance as number
 
       let moved = write('padTop', padTop, (value) => {
         inner.style.paddingTop = `${value}px`

@@ -15,7 +15,7 @@
 
 .scroll-stack__inner {
   position: relative;
-  padding-inline: clamp(1rem, 6%, 5rem);
+  padding-inline: 0;
 }
 
 .scroll-stack__slot {
@@ -44,25 +44,45 @@
 }
 
 .scroll-stack-card:has(.project-preview) {
-  height: 470px !important;
+  height: 400px !important;
   min-height: 0 !important;
-  max-height: 470px !important;
+  max-height: 400px !important;
 }
 
 .scroll-stack-card:not(:has(.project-preview)) {
-  height: auto !important;
+  height: 400px !important;
   min-height: 0 !important;
-  max-height: none !important;
+  max-height: 400px !important;
+}
+
+/* Opaque cards must be equal height so each covers the one behind it completely. */
+.scroll-stack-project-card .project-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.scroll-stack-project-card .project-content > .project-meta {
+  margin-top: auto;
+}
+
+.scroll-stack-project-card .project-content > .tech-list {
+  margin-top: auto;
+}
+
+.scroll-stack-card:has(.project-preview) .project-content > .tech-list {
+  margin-top: 0.25rem;
 }
 
 .scroll-stack-card:has(.project-preview) .project-preview {
-  height: 120px;
-  min-height: 120px;
-  padding: 1rem;
+  height: 96px;
+  min-height: 96px;
+  padding: 0.75rem;
 }
 
 .project-stack-section {
-  padding-bottom: 2rem;
+  padding-bottom: 96px;
 }
 
 /* Project cards are opaque covers; their own content cannot leak between tiers. */
