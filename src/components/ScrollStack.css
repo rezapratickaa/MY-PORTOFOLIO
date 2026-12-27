@@ -44,9 +44,9 @@
 }
 
 .scroll-stack-card:has(.project-preview) {
-  height: 560px !important;
+  height: 470px !important;
   min-height: 0 !important;
-  max-height: 560px !important;
+  max-height: 470px !important;
 }
 
 .scroll-stack-card:not(:has(.project-preview)) {

@@ -5,9 +5,8 @@ import ScrollStack, { ScrollStackItem } from './components/ScrollStack'
 import './components/ScrollStack.css'
 import './styles.css'
 
-const projectFeatures = ['Transaksi tunai, kasbon, dan pembayaran campuran.', 'Manajemen stok barang.', 'Kasbon dan cicilan pelanggan.', 'Laporan harian melalui WhatsApp.', 'Mode demo tanpa login.']
 const allProjects = [
-  { name: 'KasirWarung', description: 'Aplikasi POS untuk membantu warung kelontong mengelola transaksi penjualan, stok barang, dan kasbon pelanggan.', status: 'Live, MVP selesai', featured: true, preview: '[ISI: screenshot KasirWarung]', features: projectFeatures, tech: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Firebase', 'PostgreSQL'], demoUrl: 'https://kasirwarung.ai.studio' },
+  { name: 'KasirWarung', description: 'Aplikasi POS untuk membantu warung kelontong mengelola transaksi penjualan, stok barang, dan kasbon pelanggan.', status: 'Live, MVP selesai', featured: true, preview: '[ISI: screenshot KasirWarung]', tech: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Firebase', 'PostgreSQL'], demoUrl: 'https://kasirwarung.ai.studio' },
   { name: 'Virtual AI Office', description: 'Dashboard tim agen AI untuk konten, publikasi manual.', status: 'Live (demo)', featured: false, detail: 'Tidak tersedia sebagai link publik.', tech: ['React', 'TypeScript'] },
   { name: 'OAuth Hub', description: 'Dashboard lokal orkestrasi multi-akun OAuth, Milestone 1 selesai.', status: 'Milestone 1 selesai', featured: false, detail: 'Berjalan lokal, tanpa link publik.', tech: ['Fastify', 'React', 'TypeScript'] },
   { name: 'TEFA Bakery', description: 'Website portfolio dan manual book digital untuk toko kue lokal. Menampilkan produk, galeri, dan panduan pemesanan online.', status: 'Selesai', featured: false, detail: 'Project selesai.', tech: ['HTML', 'CSS', 'JavaScript'] },
@@ -29,17 +28,12 @@ function ProjectStack() {
             <div className="project-content">
               <h3>{project.name}</h3>
               <p className="project-description">{project.description}</p>
-              {project.features && (
-                <ul className="feature-list" aria-label={`Fitur ${project.name}`}>
-                  {project.features.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
+              {!project.featured && (
+                <div className="project-meta">
+                  <span className="status">{project.status}</span>
+                  {project.detail && <small>{project.detail}</small>}
+                </div>
               )}
-              <div className="project-meta">
-                <span className="status">{project.status}</span>
-                {project.detail && <small>{project.detail}</small>}
-              </div>
               {project.tech && (
                 <div className="tech-list" aria-label={`Teknologi ${project.name}`}>
                   {project.tech.map((t) => (
