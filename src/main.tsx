@@ -21,9 +21,10 @@ function ProjectStack() {
         <p className="eyebrow">Semua project</p>
         <h2 id="project-stack-title">Portofolio lengkap</h2>
       </div>
-      <ScrollStack useWindowScroll={true} smoothScroll={false} itemDistance={24} itemStackDistance={20} stackPosition={100} itemScale={0} baseScale={1} dimAmount={0} blurAmount={0} holdDistance={90}>
-        {allProjects.map((project) => (
-          <ScrollStackItem key={project.name} itemClassName="scroll-stack-project-card">
+      <ScrollStack useWindowScroll={true} smoothScroll={false} itemDistance={24} itemStackDistance={20} stackPosition={100} itemScale={0} baseScale={1} dimAmount={0} blurAmount={0}
+        holdDistance={90}>
+        {allProjects.map((project, index) => (
+          <ScrollStackItem key={project.name} itemClassName={`scroll-stack-project-card scroll-stack-project-card--${index}`}>
             {project.featured && <div className="project-preview" role="img" aria-label="Placeholder screenshot KasirWarung">{project.preview}</div>}
             <div className="project-content">
               <h3>{project.name}</h3>

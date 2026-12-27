@@ -116,6 +116,7 @@ const ScrollStack = ({
     const target = windowed ? window : root
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const cache = new Map<string, any>()
+    const lifts: number[] = []
     let frame = 0
     let glide = 0
     let rest = 0
@@ -193,15 +194,36 @@ const ScrollStack = ({
       }
 
       const dimStep = Math.min(Math.max(settings.dimAmount || 0.2, 0), 1)
+      // Whole-stack release: once the container's bottom passes the stacked block,
+      // every card shifts up together so the pile exits at 1:1 with the page.
+      const exitShift = Math.max(
+        0,
+        viewTop + lastPin + heights[heights.length - 1] - inner.getBoundingClientRect().bottom
+      )
       slots.forEach((slot, i) => {
         const card = slot.firstElementChild as HTMLElement
         if (!card) return
         const targetTop = stackTop + i * offset
-        const lift = Math.max(0, targetTop - tops[i])
+        // tops[i] already contains last frame's translateY: strip it so the pin
+        // calculation stays exact.
+        const naturalTop = tops[i] - (lifts[i] || 0)
+        const needLift = Math.max(0, targetTop - naturalTop)
+        const lift = needLift - exitShift
+        lifts[i] = lift
         write(`slotLift${i}`, lift.toFixed(2), (value) => {
           slot.style.transform = `translateY(${value}px)`
         })
         const depth = depths[i]
+        const edge = i + 1 < slots.length ? tops[i + 1] : Infinity
+        // Hide any row the covering card has reached, so nothing is ever half cut.
+        write(`edge${i}`, Math.round(edge), (value) => {
+          const rows = Array.from(card.querySelectorAll<HTMLElement>('.project-content > *, .project-preview'))
+          rows.forEach((row) => {
+            const hidden = row.getBoundingClientRect().bottom > Number(value) - 1
+            const next = hidden ? 'hidden' : 'visible'
+            if (row.style.visibility !== next) row.style.visibility = next
+          })
+        })
         const lean = Math.min(depth, 1)
         const scale = Math.max(Math.min(settings.baseScale || 0.8, 1), 1 - depth * (settings.itemScale || 0.05))
         const tilt = -lean * (settings.tiltAmount || 0)
